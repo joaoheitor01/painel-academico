@@ -73,8 +73,8 @@ export function normalizar(s) {
 const tokens = (s) => normalizar(s).split(" ").filter((t) => t && !PARTICULAS.has(t));
 
 /**
- * O EduPage abrevia o nome do professor ("Paulo Morais"), o SUAP traz completo
- * ("Paulo Henrique Correa de Morais"). Casa se todos os tokens do mais curto
+ * O EduPage abrevia o nome do professor ("Pedro Moura"), o SUAP traz completo
+ * ("Pedro Henrique Costa de Moura"). Casa se todos os tokens do mais curto
  * aparecem no mais longo — e exige ao menos 2 (evita casar só pelo primeiro nome).
  */
 export function mesmoProfessor(a, b) {

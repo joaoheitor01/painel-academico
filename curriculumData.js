@@ -311,16 +311,16 @@ export const SCHEDULE = [
 // qualquer conjunto de disciplinas (de qualquer aluno/semestre) recebe cor.
 // Tons pastel desaturados para não competir com o tema editorial.
 export const SUBJECT_PALETTE = [
-  { bg: "bg-violet-100", border: "border-violet-200", text: "text-violet-800", dot: "bg-violet-500", light: "bg-violet-50" },
-  { bg: "bg-teal-100",   border: "border-teal-200",   text: "text-teal-800",   dot: "bg-teal-500",   light: "bg-teal-50" },
-  { bg: "bg-orange-100", border: "border-orange-200", text: "text-orange-800", dot: "bg-orange-500", light: "bg-orange-50" },
-  { bg: "bg-pink-100",   border: "border-pink-200",   text: "text-pink-800",   dot: "bg-pink-500",   light: "bg-pink-50" },
-  { bg: "bg-blue-100",   border: "border-blue-200",   text: "text-blue-800",   dot: "bg-blue-500",   light: "bg-blue-50" },
-  { bg: "bg-amber-100",  border: "border-amber-200",  text: "text-amber-800",  dot: "bg-amber-500",  light: "bg-amber-50" },
-  { bg: "bg-lime-100",   border: "border-lime-200",   text: "text-lime-800",   dot: "bg-lime-500",   light: "bg-lime-50" },
-  { bg: "bg-rose-100",   border: "border-rose-200",   text: "text-rose-800",   dot: "bg-rose-500",   light: "bg-rose-50" },
-  { bg: "bg-cyan-100",   border: "border-cyan-200",   text: "text-cyan-800",   dot: "bg-cyan-500",   light: "bg-cyan-50" },
-  { bg: "bg-indigo-100", border: "border-indigo-200", text: "text-indigo-800", dot: "bg-indigo-500", light: "bg-indigo-50" },
+  { bg: "bg-violet-500/15", border: "border-violet-500/30", text: "text-violet-800 dark:text-violet-200", dot: "bg-violet-500", light: "bg-violet-50" },
+  { bg: "bg-teal-500/15",   border: "border-teal-500/30",   text: "text-teal-800 dark:text-teal-200",   dot: "bg-teal-500",   light: "bg-teal-50" },
+  { bg: "bg-orange-500/15", border: "border-orange-500/30", text: "text-orange-800 dark:text-orange-200", dot: "bg-orange-500", light: "bg-orange-50" },
+  { bg: "bg-pink-500/15",   border: "border-pink-500/30",   text: "text-pink-800 dark:text-pink-200",   dot: "bg-pink-500",   light: "bg-pink-50" },
+  { bg: "bg-blue-500/15",   border: "border-blue-500/30",   text: "text-blue-800 dark:text-blue-200",   dot: "bg-blue-500",   light: "bg-blue-50" },
+  { bg: "bg-amber-500/15",  border: "border-amber-500/30",  text: "text-amber-800 dark:text-amber-200",  dot: "bg-amber-500",  light: "bg-amber-50" },
+  { bg: "bg-lime-500/15",   border: "border-lime-500/30",   text: "text-lime-800 dark:text-lime-200",   dot: "bg-lime-500",   light: "bg-lime-50" },
+  { bg: "bg-rose-500/15",   border: "border-rose-500/30",   text: "text-rose-800 dark:text-rose-200",   dot: "bg-rose-500",   light: "bg-rose-50" },
+  { bg: "bg-cyan-500/15",   border: "border-cyan-500/30",   text: "text-cyan-800 dark:text-cyan-200",   dot: "bg-cyan-500",   light: "bg-cyan-50" },
+  { bg: "bg-indigo-500/15", border: "border-indigo-500/30", text: "text-indigo-800 dark:text-indigo-200", dot: "bg-indigo-500", light: "bg-indigo-50" },
 ];
 
 /** Atribui uma cor da paleta a cada id, em ordem estável. */
@@ -353,16 +353,18 @@ export function calcAbsence(meta, faltas) {
   let state = "safe";
   if (faltas >= limite) state = "danger";
   else if (diasRestantes <= 2) state = "warning";
-  return { limite, restam, diasRestantes, pct, state };
+  // Reprova por falta quem fica com MENOS de 75% de presença: usar exatamente
+  // o limite ainda não reprova.
+  return { limite, restam, diasRestantes, pct, state, rf: faltas > limite };
 }
 
 // ─── STATUS CONFIG ────────────────────────────────────────────────────────────
 // Tema editorial: status comunicado por tom de cinza + peso, sem cor saturada.
 export const STATUS = {
-  done:    { label: "Concluída",  border: "border-gray-200", bg: "bg-gray-50", text: "text-gray-500", dot: "bg-gray-400", badge: "bg-gray-100 text-gray-600" },
-  current: { label: "Cursando",   border: "border-gray-300", bg: "bg-white",   text: "text-gray-900", dot: "bg-gray-900", badge: "bg-gray-100 text-gray-700" },
-  next:    { label: "Próxima",    border: "border-gray-200", bg: "bg-gray-50", text: "text-gray-500", dot: "bg-gray-300", badge: "bg-gray-100 text-gray-600" },
-  future:  { label: "Futura",     border: "border-gray-200", bg: "bg-gray-50", text: "text-gray-400", dot: "bg-gray-200", badge: "bg-gray-100 text-gray-500" },
+  done:    { label: "Concluída",  border: "border-line", bg: "bg-soft", text: "text-muted", dot: "bg-gray-400", badge: "bg-soft text-muted" },
+  current: { label: "Cursando",   border: "border-line", bg: "bg-card",   text: "text-ink", dot: "bg-gray-900", badge: "bg-soft text-ink" },
+  next:    { label: "Próxima",    border: "border-line", bg: "bg-soft", text: "text-muted", dot: "bg-gray-300", badge: "bg-soft text-muted" },
+  future:  { label: "Futura",     border: "border-line", bg: "bg-soft", text: "text-muted", dot: "bg-line", badge: "bg-soft text-muted" },
 };
 
 // Ordem de ciclo usada no modo de edição (clique para avançar o status)

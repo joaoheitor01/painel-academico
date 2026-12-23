@@ -43,18 +43,21 @@ const _classTimers = [];
 const REMINDER_BEFORE = 15; // minutos antes da aula
 
 // SCHEDULE.day usa nomes curtos ("Segunda", "Terça"...) — casar com getDay().
-const DAY_NAMES = { 1: "Segunda", 2: "Terça", 3: "Quarta", 4: "Quinta", 5: "Sexta" };
+const DAY_NAMES = { 1: "Segunda", 2: "Terça", 3: "Quarta", 4: "Quinta", 5: "Sexta", 6: "Sábado" };
 
-export function scheduleClassReminders(schedule) {
-  // Cancela timers anteriores
+export function cancelClassReminders() {
   _classTimers.forEach(clearTimeout);
   _classTimers.length = 0;
+}
+
+export function scheduleClassReminders(schedule) {
+  cancelClassReminders();
 
   if (getNotificationPermission() !== "granted") return;
 
   const now = new Date();
   const todayName = DAY_NAMES[now.getDay()]; // 0=Dom .. 6=Sáb
-  if (!todayName) return; // fim de semana
+  if (!todayName) return; // domingo
 
   const today = schedule.find((d) => d.day === todayName);
   if (!today) return;
@@ -84,12 +87,13 @@ export function scheduleClassReminders(schedule) {
 const ATTENDANCE_NOTIF_KEY = "painel-academico:attendance-notified";
 const COOLDOWN = 24 * 60 * 60 * 1000; // 24h entre alertas por disciplina
 
-export function checkAttendanceAlerts(attendanceMeta, faltas) {
+export function checkAttendanceAlerts(attendanceMeta, faltas, userKey) {
+  const storageKey = `${ATTENDANCE_NOTIF_KEY}:${userKey}`; // cooldown por conta
   if (getNotificationPermission() !== "granted") return;
 
   let notified = {};
   try {
-    notified = JSON.parse(localStorage.getItem(ATTENDANCE_NOTIF_KEY) || "{}");
+    notified = JSON.parse(localStorage.getItem(storageKey) || "{}");
   } catch {
     notified = {};
   }
@@ -98,16 +102,16 @@ export function checkAttendanceAlerts(attendanceMeta, faltas) {
   Object.entries(attendanceMeta).forEach(([id, meta]) => {
     const current = faltas[id] || 0;
     // Limite/estado reais vêm de calcAbsence (⌊cargaHoraria×0,25⌋).
-    const { limite, restam, pct, state } = calcAbsence(meta, current);
+    const { limite, restam, pct, state, rf } = calcAbsence(meta, current);
     const nome = meta.shortName || id;
 
     if (now - (notified[id] || 0) <= COOLDOWN) return; // ainda em cooldown
 
     if (state === "danger") {
-      // RF — limite estourado
+      // Limite usado (próxima falta reprova) ou já estourado (RF)
       sendNotification(
-        `🚨 RF em ${nome}`,
-        `Você atingiu o limite de ${limite} faltas. Situação crítica!`,
+        rf ? `🚨 RF em ${nome}` : `🚨 No limite em ${nome}`,
+        rf ? `Você passou do limite de ${limite} faltas.` : `Você usou as ${limite} faltas permitidas. Mais uma reprova.`,
         `rf-${id}`
       );
       notified[id] = now;
@@ -122,5 +126,5 @@ export function checkAttendanceAlerts(attendanceMeta, faltas) {
     }
   });
 
-  localStorage.setItem(ATTENDANCE_NOTIF_KEY, JSON.stringify(notified));
+  localStorage.setItem(storageKey, JSON.stringify(notified));
 }

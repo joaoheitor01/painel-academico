@@ -2,6 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    --canvas: 244 244 250; --card: 255 255 255; --soft: 237 237 244; --line: 228 228 238;
+    --ink: 24 24 38; --muted: 98 98 118; --brand: 109 40 217;
+    color-scheme: light;
+  }
+  .dark {
+    --canvas: 13 13 22; --card: 23 23 36; --soft: 35 35 52; --line: 46 46 66;
+    --ink: 238 238 248; --muted: 160 160 182; --brand: 167 139 250;
+    color-scheme: dark;
+  }
+  .dark .bg-brand { background-color: rgb(124 58 237); }
+  body { @apply bg-canvas text-ink; }
+  button:focus-visible, summary:focus-visible { @apply outline outline-2 outline-offset-2 outline-brand; }
+}
+
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
     display: none;

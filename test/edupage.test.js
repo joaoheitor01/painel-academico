@@ -13,29 +13,29 @@ const grade = lerGrade(raw);
 // O que o SUAP sabe: quais diários o aluno cursa, o professor e a carga real.
 // (Análise e Projeto está aqui de propósito — o EduPage não publicou.)
 const MATRICULAS = [
-  { diario: "61479", codigo: "Normal.7433", encId: "ENC-37", nome: "Análise e Projeto de Sistemas Computacionais", professor: "Evandro Cesar Freiberger",         cargaHoraria: 80 },
-  { diario: "61481", codigo: "Normal.3010", encId: "ENC-55", nome: "Laboratório de Circuitos Elétricos II",        professor: "Paulo Henrique Correa de Morais",  cargaHoraria: 40 },
-  { diario: "61482", codigo: "Normal.1367", encId: "ENC-42", nome: "Redes de Computadores",                        professor: "Juliana Fonseca Antunes",          cargaHoraria: 80 },
-  { diario: "61570", codigo: "Normal.3009", encId: "ENC-39", nome: "Circuitos Elétricos II",                       professor: "Ronan Marcelo Martins",            cargaHoraria: 80 },
-  { diario: "61576", codigo: "Normal.2095", encId: "ENC-40", nome: "Eletrônica I",                                 professor: "Alberto Willian Mascarenhas",      cargaHoraria: 80 },
-  { diario: "62785", codigo: "Normal.0935", encId: "ENC-56", nome: "Homem, Cultura e Sociedade",                   professor: "Sandro Aparecido Lima dos Santos", cargaHoraria: 40 },
+  { diario: "91479", codigo: "Normal.7433", encId: "ENC-37", nome: "Análise e Projeto de Sistemas Computacionais", professor: "Bruno Cesar Ferreira",         cargaHoraria: 80 },
+  { diario: "91481", codigo: "Normal.3010", encId: "ENC-55", nome: "Laboratório de Circuitos Elétricos II",        professor: "Pedro Henrique Costa de Moura",  cargaHoraria: 40 },
+  { diario: "91482", codigo: "Normal.1367", encId: "ENC-42", nome: "Redes de Computadores",                        professor: "Joana Fernandes Alves",          cargaHoraria: 80 },
+  { diario: "91570", codigo: "Normal.3009", encId: "ENC-39", nome: "Circuitos Elétricos II",                       professor: "Renato Marcelo Mendes",            cargaHoraria: 80 },
+  { diario: "91576", codigo: "Normal.2095", encId: "ENC-40", nome: "Eletrônica I",                                 professor: "Andre Willian Macedo",      cargaHoraria: 80 },
+  { diario: "92785", codigo: "Normal.0935", encId: "ENC-56", nome: "Homem, Cultura e Sociedade",                   professor: "Sergio Aparecido Lima dos Reis", cargaHoraria: 40 },
 ];
 
 const { horario, naoEncontradas } = casarHorario(MATRICULAS, grade);
 
 test("mesmoProfessor() casa a forma abreviada do EduPage com a completa do SUAP", () => {
-  assert.ok(mesmoProfessor("Paulo Morais", "Paulo Henrique Correa de Morais"));
-  assert.ok(mesmoProfessor("Sandro Santos", "Sandro Aparecido Lima dos Santos"));
-  assert.ok(mesmoProfessor("Alberto Mascarenhas", "Alberto Willian Mascarenhas"));
-  assert.ok(mesmoProfessor("Juliana Antunes", "Juliana Fonseca Antunes"));
-  assert.ok(mesmoProfessor("Ronan Martins", "Ronan Marcelo Martins"));
+  assert.ok(mesmoProfessor("Pedro Moura", "Pedro Henrique Costa de Moura"));
+  assert.ok(mesmoProfessor("Sergio Reis", "Sergio Aparecido Lima dos Reis"));
+  assert.ok(mesmoProfessor("Andre Macedo", "Andre Willian Macedo"));
+  assert.ok(mesmoProfessor("Joana Alves", "Joana Fernandes Alves"));
+  assert.ok(mesmoProfessor("Renato Mendes", "Renato Marcelo Mendes"));
 });
 
 test("mesmoProfessor() não casa por sobrenome nem por primeiro nome sozinho", () => {
-  assert.equal(mesmoProfessor("Paulo Silva", "Paulo Henrique Correa de Morais"), false);
-  assert.equal(mesmoProfessor("Ana Morais", "Paulo Henrique Correa de Morais"), false);
-  assert.equal(mesmoProfessor("Paulo", "Paulo Henrique Correa de Morais"), false);
-  assert.equal(mesmoProfessor("", "Paulo Henrique Correa de Morais"), false);
+  assert.equal(mesmoProfessor("Pedro Silva", "Pedro Henrique Costa de Moura"), false);
+  assert.equal(mesmoProfessor("Ana Moura", "Pedro Henrique Costa de Moura"), false);
+  assert.equal(mesmoProfessor("Pedro", "Pedro Henrique Costa de Moura"), false);
+  assert.equal(mesmoProfessor("", "Pedro Henrique Costa de Moura"), false);
 });
 
 test("normalizar() remove acento e pontuação dos nomes de disciplina", () => {
@@ -55,7 +55,7 @@ test("lerGrade() expande durationperiods em períodos consecutivos", () => {
 
 test("lerGrade() traz turma e professor para permitir o casamento", () => {
   const redes = grade.find(g => g.nome === "Redes de Computadores");
-  assert.deepEqual(redes.professores, ["Juliana Antunes"]);
+  assert.deepEqual(redes.professores, ["Joana Alves"]);
   assert.ok(redes.turmas.some(t => /7844\.6/.test(t)), `turmas: ${redes.turmas}`);
 });
 
@@ -115,7 +115,7 @@ test("cada entrada registra turma e fonte, para auditoria", () => {
   const redes = horario.find(h => h.encId === "ENC-42");
   assert.equal(redes.fonte, "edupage");
   assert.match(redes.turma, /7844\.6/);
-  assert.equal(redes.professor, "Juliana Antunes");
+  assert.equal(redes.professor, "Joana Alves");
 });
 
 test("sem grade do EduPage, nada é inventado", () => {
@@ -180,14 +180,14 @@ const oferta = (nome, prof, turma, spans) => ({
 
 const CAMPUS = [
   // Turma do aluno — DCOM 7844.6, 6º semestre de Engenharia de Computação.
-  oferta("Laboratório de Circuitos Elétricos II", "Paulo Morais", "DCOM 7844.6 Engenh. Comput.", [[2, hm(13), hm(14, 30)]]),
-  oferta("Análise e Projeto de Sistemas", "Evandro Freiberger", "DCOM 7844.6 Engenh. Comput.", [[2, hm(14, 30), hm(16, 20)], [3, hm(13), hm(14, 30)]]),
-  oferta("Inteligência Artificial", "Juliana Antunes", "DCOM 7844.6 Engenh. Comput.", [[3, hm(14, 30), hm(16, 20)], [5, hm(13, 45), hm(15, 15)]]),
-  oferta("Redes de Computadores", "Juliana Antunes", "DCOM 7844.6 Engenh. Comput.", [[3, hm(16, 20), hm(17, 50)], [5, hm(15, 35), hm(17, 5)]]),
-  oferta("Circuitos Elétricos II", "Ronan Martins", "DCOM 7844.6 Engenh. Comput.", [[4, hm(13), hm(16, 20)]]),
-  oferta("Eletrônica I", "Alberto Mascarenhas", "DCOM 7844.6 Engenh. Comput.", [[5, hm(18, 50), hm(20, 30)], [5, hm(20, 45), hm(22, 25)]]),
+  oferta("Laboratório de Circuitos Elétricos II", "Pedro Moura", "DCOM 7844.6 Engenh. Comput.", [[2, hm(13), hm(14, 30)]]),
+  oferta("Análise e Projeto de Sistemas", "Bruno Ferreira", "DCOM 7844.6 Engenh. Comput.", [[2, hm(14, 30), hm(16, 20)], [3, hm(13), hm(14, 30)]]),
+  oferta("Inteligência Artificial", "Joana Alves", "DCOM 7844.6 Engenh. Comput.", [[3, hm(14, 30), hm(16, 20)], [5, hm(13, 45), hm(15, 15)]]),
+  oferta("Redes de Computadores", "Joana Alves", "DCOM 7844.6 Engenh. Comput.", [[3, hm(16, 20), hm(17, 50)], [5, hm(15, 35), hm(17, 5)]]),
+  oferta("Circuitos Elétricos II", "Renato Mendes", "DCOM 7844.6 Engenh. Comput.", [[4, hm(13), hm(16, 20)]]),
+  oferta("Eletrônica I", "Andre Macedo", "DCOM 7844.6 Engenh. Comput.", [[5, hm(18, 50), hm(20, 30)], [5, hm(20, 45), hm(22, 25)]]),
   // Outras turmas do próprio aluno: HCS é da 7844.9.
-  oferta("Homem, Cultura e Sociedade", "Sandro Santos", "DCOM 7844.9 Engenh. Comput.", [[2, hm(18, 50), hm(20, 30)]]),
+  oferta("Homem, Cultura e Sociedade", "Sergio Reis", "DCOM 7844.9 Engenh. Comput.", [[2, hm(18, 50), hm(20, 30)]]),
   // Equações Diferenciais: o aluno cursa a da Engenharia CIVIL, à noite.
   // Mesmo nome E mesmo professor da oferta da Computação — só o turno separa.
   oferta("Equações Diferenciais", "Jorge Monsalve", "DCOM 7844.4 Engenh. Comput.", [[3, hm(13), hm(14, 30)], [6, hm(14, 30), hm(16, 20)]]),
@@ -207,13 +207,13 @@ const CAMPUS = [
 
 // Como o SUAP entrega: nome por extenso e o código de horário (dia + turno).
 const MATRICULAS_REAIS = [
-  { encId: "ENC-37", nome: "Análise e Projeto de Sistemas Computacionais", professor: "Evandro Cesar Freiberger",     cargaHoraria: 80, blocos: [{ dia: 2, turno: "V", slots: [3, 4] }, { dia: 3, turno: "V", slots: [1, 2] }] },
-  { encId: "ENC-55", nome: "Laboratório de Circuitos Elétricos II",        professor: "Paulo Henrique Correa de Morais", cargaHoraria: 40, blocos: [{ dia: 2, turno: "V", slots: [1, 2] }] },
-  { encId: "ENC-42", nome: "Redes de Computadores",                        professor: "Juliana Fonseca Antunes",      cargaHoraria: 80, blocos: [{ dia: 3, turno: "V", slots: [5, 6] }, { dia: 5, turno: "V", slots: [5, 6] }] },
-  { encId: "ENC-43", nome: "Inteligência Artificial",                      professor: "Juliana Fonseca Antunes",      cargaHoraria: 80, blocos: [{ dia: 3, turno: "V", slots: [3, 4] }, { dia: 5, turno: "V", slots: [1, 2] }] },
-  { encId: "ENC-39", nome: "Circuitos Elétricos II",                       professor: "Ronan Marcelo Martins",        cargaHoraria: 80, blocos: [{ dia: 4, turno: "V", slots: [1, 2, 3, 4] }] },
-  { encId: "ENC-40", nome: "Eletrônica I",                                 professor: "Alberto Willian Mascarenhas",  cargaHoraria: 80, blocos: [{ dia: 5, turno: "N", slots: [2, 4, 5, 6] }] },
-  { encId: "ENC-56", nome: "Homem, Cultura e Sociedade",                   professor: "Sandro Aparecido Lima dos Santos", cargaHoraria: 40, blocos: [{ dia: 2, turno: "N", slots: [3, 4] }] },
+  { encId: "ENC-37", nome: "Análise e Projeto de Sistemas Computacionais", professor: "Bruno Cesar Ferreira",     cargaHoraria: 80, blocos: [{ dia: 2, turno: "V", slots: [3, 4] }, { dia: 3, turno: "V", slots: [1, 2] }] },
+  { encId: "ENC-55", nome: "Laboratório de Circuitos Elétricos II",        professor: "Pedro Henrique Costa de Moura", cargaHoraria: 40, blocos: [{ dia: 2, turno: "V", slots: [1, 2] }] },
+  { encId: "ENC-42", nome: "Redes de Computadores",                        professor: "Joana Fernandes Alves",      cargaHoraria: 80, blocos: [{ dia: 3, turno: "V", slots: [5, 6] }, { dia: 5, turno: "V", slots: [5, 6] }] },
+  { encId: "ENC-43", nome: "Inteligência Artificial",                      professor: "Joana Fernandes Alves",      cargaHoraria: 80, blocos: [{ dia: 3, turno: "V", slots: [3, 4] }, { dia: 5, turno: "V", slots: [1, 2] }] },
+  { encId: "ENC-39", nome: "Circuitos Elétricos II",                       professor: "Renato Marcelo Mendes",        cargaHoraria: 80, blocos: [{ dia: 4, turno: "V", slots: [1, 2, 3, 4] }] },
+  { encId: "ENC-40", nome: "Eletrônica I",                                 professor: "Andre Willian Macedo",  cargaHoraria: 80, blocos: [{ dia: 5, turno: "N", slots: [2, 4, 5, 6] }] },
+  { encId: "ENC-56", nome: "Homem, Cultura e Sociedade",                   professor: "Sergio Aparecido Lima dos Reis", cargaHoraria: 40, blocos: [{ dia: 2, turno: "N", slots: [3, 4] }] },
   { encId: "ENC-99", nome: "Equações Diferenciais",                        professor: "Jorge Monsalve",               cargaHoraria: 80, blocos: [{ dia: 6, turno: "N", slots: [1, 2, 3, 4] }] },
 ];
 
@@ -266,7 +266,7 @@ test("grade real: uma disciplina resolvida já basta para descobrir a turma", ()
 test("turma secundária: HCS é a da 7844.9, não a da Elétrica", () => {
   const { horario: h } = casarHorario(MATRICULAS_REAIS, CAMPUS);
   const hcs = h.find(x => x.encId === "ENC-56");
-  assert.match(hcs.turma, /7844\.9/, "a outra oferta do Sandro é da Eng. Elétrica, na sexta");
+  assert.match(hcs.turma, /7844\.9/, "a outra oferta do Sergio é da Eng. Elétrica, na sexta");
   assert.deepEqual(hcs.blocos.map(b => b.dia), [2]);
 });
 

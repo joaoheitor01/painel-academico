@@ -106,8 +106,8 @@ test("layout rotulado: o professor sai do <dl>, não da coluna de sala", () => {
   // A linha de Equações Diferenciais é a única com sala preenchida — e a
   // coluna "Local" vem logo antes do horário, exatamente onde o fallback
   // posicional procurava o professor.
-  assert.equal(porId["ENC-22"].professor, "Jorge Mauricio Jaramillo Monsalve");
-  assert.equal(porId["ENC-56"].professor, "Sandro Aparecido Lima dos Santos");
+  assert.equal(porId["ENC-22"].professor, "Julio Mauricio Junqueira Moraes");
+  assert.equal(porId["ENC-56"].professor, "Sergio Aparecido Lima dos Reis");
 });
 
 test("layout rotulado: o rótulo não entra nem no código nem no nome", () => {

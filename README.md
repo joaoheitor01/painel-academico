@@ -6,6 +6,11 @@ Painel acadêmico para a grade de Engenharia de Computação do IFMT.
 - Exibe histórico de matérias concluídas, atualização das que estão cursando e um fluxo de planejamento para as próximas etapas.
 - Inclui cálculo de faltas, horário e análise de dependências entre disciplinas.
 
+## Demonstração
+
+Abra com `?demo` (ou use **Ver demonstração** na tela de login) para navegar com dados
+fictícios, sem cadastro. Nada é lido nem gravado nas contas do navegador.
+
 ## Contas e privacidade dos dados
 
 O painel agora suporta múltiplas pessoas (colegas de curso), cada uma com sua
@@ -80,7 +85,7 @@ parsing antigo e parece que nada mudou.
 ## Testes
 
 `npm test` (runner nativo do Node, sem dependência extra). Os fixtures em
-`test/fixtures/` são páginas reais do SUAP; cobrem o mapeamento nome/código →
+`test/fixtures/` são fictícios, no formato das páginas do SUAP; cobrem o mapeamento nome/código →
 ID, o parsing do boletim e a montagem do horário.
 - `AuthScreen.jsx` é a tela de login/criação de conta exibida antes de acessar
   o painel.

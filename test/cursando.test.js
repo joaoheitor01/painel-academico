@@ -20,7 +20,7 @@ test("o boletim ativo entrega as 6 disciplinas com nome, código e carga horári
     encId: "ENC-37",
     codigo: "Normal.7433",
     nome: "Análise e Projeto de Sistemas Computacionais",
-    diario: "61479",
+    diario: "91479",
     cargaHoraria: 80,
     professor: "",
   });
@@ -28,7 +28,7 @@ test("o boletim ativo entrega as 6 disciplinas com nome, código e carga horári
     encId: "ENC-56",
     codigo: "Normal.0935",
     nome: "Homem, Cultura e Sociedade",
-    diario: "62785",
+    diario: "92785",
     cargaHoraria: 40,
     professor: "",
   });

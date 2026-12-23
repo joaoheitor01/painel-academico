@@ -34,14 +34,14 @@ test("Lab. de Circuitos II é ENC-55 e não sobrescreve o Lab. I (ENC-32)", () =
 
 test("reprovações de 2026/1 viram 'next' — inclusive a forma abreviada de falta", () => {
   const { statusOverrides } = sync();
-  assert.deepEqual(idsCom(statusOverrides, "next"), ["ENC-22", "ENC-30"]);
-  assert.equal(statusOverrides["ENC-22"], "next"); // "Reprov. por Falta"
-  assert.equal(statusOverrides["ENC-30"], "next"); // "Reprovado"
+  assert.deepEqual(idsCom(statusOverrides, "next"), ["ENC-27", "ENC-29"]);
+  assert.equal(statusOverrides["ENC-27"], "next"); // "Reprov. por Falta"
+  assert.equal(statusOverrides["ENC-29"], "next"); // "Reprovado"
 });
 
 test("aprovações de 2026/1 viram 'done'", () => {
   const { statusOverrides } = sync();
-  assert.deepEqual(idsCom(statusOverrides, "done"), ["ENC-24", "ENC-32"]);
+  assert.deepEqual(idsCom(statusOverrides, "done"), ["ENC-19", "ENC-32"]);
 });
 
 test("nenhuma falta é inventada — cells[4] é Faltas, cells[3] é Total de Aulas", () => {
@@ -56,9 +56,9 @@ test("nenhuma falta é inventada — cells[4] é Faltas, cells[3] é Total de Au
 
 test("reprovada não carrega notas nem faltas do estado anterior", () => {
   const { faltas, notas } = sync();
-  assert.equal(faltas["ENC-22"], 0);
-  assert.equal(notas["ENC-22"], undefined);
-  assert.equal(notas["ENC-30"], undefined);
+  assert.equal(faltas["ENC-27"], 0);
+  assert.equal(notas["ENC-27"], undefined);
+  assert.equal(notas["ENC-29"], undefined);
 });
 
 test("first-write-wins: o período ativo tem precedência sobre o histórico", () => {
@@ -71,7 +71,6 @@ test("first-write-wins: o período ativo tem precedência sobre o histórico", (
 
 test("só as disciplinas dos fixtures são tocadas", () => {
   const { statusOverrides } = sync();
-  // 6 cursando + 2 reprovadas + 2 aprovadas. As outras 32 "done" do resultado
-  // final (34 no total) vêm dos 4 períodos anteriores, que não estão no fixture.
+  // 6 cursando + 2 reprovadas + 2 aprovadas.
   assert.equal(Object.keys(statusOverrides).length, 10);
 });

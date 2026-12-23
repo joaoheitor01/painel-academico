@@ -342,7 +342,7 @@ export function parseBoletimPagina(html, faltas, statusOverrides, notas, isPerio
 // ─── Parsing do horário (?tab=locais_aula_aluno) ───────────────────────────
 // A tabela "Diários" traz uma linha por disciplina:
 //   61479 | Normal.7433 - Análise e Projeto… - Graduação [68 h/80 Aulas]
-//         | Evandro Cesar Freiberger | 2V34 / 3V12
+//         | Bruno Cesar Ferreira | 2V34 / 3V12
 //
 // O parser identifica as colunas por FORMATO, não por posição — o SUAP muda a
 // ordem/quantidade de colunas entre versões (às vezes há coluna de sala).
@@ -373,7 +373,7 @@ function pareceHorario(txt) {
 }
 
 // Desde 2026/2 o professor vem DENTRO da célula do componente, num <dl>:
-//   "Componente: Normal.1654 - Equações… [68 h/80 Aulas] Professor: Jorge …"
+//   "Componente: Normal.1654 - Equações… [68 h/80 Aulas] Professor: Julio …"
 // A coluna "Professor" separada deixou de existir — e o que ficou no lugar
 // dela foi "Local", que é texto e enganava o fallback posicional.
 const RE_PROFESSOR = /\bProfessor(?:e?s)?\s*:\s*(.+)$/i;
@@ -389,7 +389,7 @@ function parseComponente(txt) {
   let resto = txt.slice(m.index + m[0].length);
 
   // O professor, quando embutido, vem depois do nome — corta antes de ler o
-  // resto, senão "Professor: Jorge Mauricio Jaramillo" entra no nome.
+  // resto, senão "Professor: Julio Mauricio Junqueira" entra no nome.
   const mProf = resto.match(RE_PROFESSOR);
   const professor = mProf ? mProf[1].replace(/\s+/g, " ").trim() : "";
   if (mProf) resto = resto.slice(0, mProf.index);
